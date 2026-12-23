@@ -80,7 +80,7 @@ The screenshots use a demo group with made-up names.
 **Everywhere**
 - An English interface. Names and wishes people type can be in Thai too, with matching Thai fonts, and marked as Thai so screen readers say them in Thai.
 - The Cultural Fest 2027 look: grainy blurred lights, gold script, stamp-edged cream cards, punched tickets and the CI's own die-cut stickers, recorded in [DESIGN.md](DESIGN.md).
-- Fast on phones: about 300 KB for the home page, and only the font weights and axes the site uses. An open page checks for changes with one request every few seconds, and stops while it's in the background. The animations move only position and transparency, so phones and LINE's browser play them without redrawing the page.
+- Fast on phones: about 280 KB for the home page, with [fonts trimmed](src/fonts) to the weights and letters the site uses. An open page checks for changes with one request every few seconds, and stops while it's in the background. The animations move only position and transparency, so phones and LINE's browser play them without redrawing the page.
 - Reduced motion is respected.
 - Works from a keyboard: every control shows when it has focus, the tabs move with the arrow keys, and the PIN pad takes number keys, Backspace and Enter. Screen readers hear the digits typed, saves, new messages and what a confirmation will do.
 - Add it to your home screen: it has its own gift icon on the site's maroon and opens full screen.
