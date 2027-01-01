@@ -50,7 +50,7 @@ The screenshots use a demo group with made-up names.
 ## Features
 
 **Running the draw**
-- **One invite link** for the whole group, with Copy, Share (on phones) and a QR code. You never type a list of names.
+- **One invite link** for the whole group, with Copy (also in chat apps' own browsers that block the usual way), Share (on phones) and a QR code. You never type a list of names.
 - **An invite card:** send the link in LINE, Messenger or WhatsApp and it shows a card with the group name, budget, date and how many have joined.
 - **Draw when you're ready:** see who has joined, then draw once at least 3 people are in and everyone has chosen a PIN. Names you type in yourself wait for their person to open the link first.
 - **Exclusions:** keep couples or housemates from drawing each other. Names in the pickers and the pairs you've added are listed A to Z, and pairs you've already kept apart are grayed out.

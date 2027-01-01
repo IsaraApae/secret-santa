@@ -2,21 +2,41 @@
 
 import { Check, Copy, QrCode, Share } from "lucide-react";
 import { useEffect, useState } from "react";
+import { askConfirm } from "@/lib/client/confirm";
 import { useT } from "@/lib/i18n";
 import { ICON, Section } from "./ui";
 
+/** Copying the older way, for in-app browsers that refuse the clipboard. */
+function copyOldWay(text: string) {
+  const box = document.createElement("textarea");
+  box.value = text;
+  box.readOnly = true;
+  box.style.cssText = "position:fixed;top:0;opacity:0";
+  document.body.append(box);
+  box.select();
+  try {
+    return document.execCommand("copy");
+  } catch {
+    return false;
+  } finally {
+    box.remove();
+  }
+}
+
 export function useCopy() {
+  const t = useT();
   const [copied, setCopied] = useState(false);
   return {
     copied,
     copy: async (text: string) => {
       try {
         await navigator.clipboard.writeText(text);
-        setCopied(true);
-        setTimeout(() => setCopied(false), 2000);
       } catch {
-        window.prompt("", text);
+        // Neither way worked: show it, to copy by hand.
+        if (!copyOldWay(text)) return void askConfirm({ title: t("copyByHand"), message: text });
       }
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
     },
   };
 }
