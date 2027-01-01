@@ -41,7 +41,7 @@ export function ConfirmHost() {
             {req.title}
           </h2>
           {req.message && (
-            <p id="confirm-message" className="mt-1.5 text-[15px] leading-snug text-ink-2">
+            <p id="confirm-message" className="mt-1.5 text-[15px] leading-snug wrap-anywhere whitespace-pre-line text-ink-2 select-text">
               {req.message}
             </p>
           )}

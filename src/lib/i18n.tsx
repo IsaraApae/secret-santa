@@ -74,6 +74,7 @@ const en = {
   shareText: "Join our Secret Santa: {name}. Pick your name and see who you drew 🎁",
   share: "Share",
   copyLink: "Copy link",
+  copyByHand: "Copy this yourself",
   copied: "Copied",
   showQr: "QR code",
   qrAlt: "QR code for the invite link",
