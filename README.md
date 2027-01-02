@@ -50,7 +50,7 @@ The screenshots use a demo group with made-up names.
 ## Features
 
 **Running the draw**
-- **One invite link** for the whole group, with Copy (also in chat apps' own browsers that block the usual way), Share (on phones) and a QR code. You never type a list of names.
+- **One invite link** for the whole group, with Copy (also in chat apps' own browsers that block the usual way), Share (on phones) and a QR code. You never type a list of names. A group holds up to 50 people.
 - **An invite card:** send the link in LINE, Messenger or WhatsApp and it shows a card with the group name, budget, date and how many have joined.
 - **Draw when you're ready:** see who has joined, then draw once at least 3 people are in and everyone has chosen a PIN. Names you type in yourself wait for their person to open the link first.
 - **Exclusions:** keep couples or housemates from drawing each other. Names in the pickers and the pairs you've added are listed A to Z, and pairs you've already kept apart are grayed out.
@@ -62,7 +62,7 @@ The screenshots use a demo group with made-up names.
 - **Draw again:** the same group for next year, avoiding last round's matches when the group is big enough.
 - **Delete the group:** removes every name, wish list and message.
 - **Only the organiser manages it:** the organiser page works only on the phone that made the group. The server ties the group's key to that phone, so even a key copied from an old organiser link is refused anywhere else.
-- **Drawing is a show:** everyone's name tag flies into the present, which shakes and bursts into confetti.
+- **Drawing is a show:** the name tags (the first 12 in a bigger group) fly into the present, which shakes and bursts into confetti.
 
 **Taking part**
 - **Join with your name and a 4-digit PIN,** tapped on the site's own keypad. The PIN opens your page on another phone. After too many wrong PINs a name locks, and the page says to ask the organiser to reset it.
@@ -80,7 +80,7 @@ The screenshots use a demo group with made-up names.
 **Everywhere**
 - An English interface. Names and wishes people type can be in Thai too, with matching Thai fonts, and marked as Thai so screen readers say them in Thai.
 - The Cultural Fest 2027 look: grainy blurred lights, gold script, stamp-edged cream cards, punched tickets and the CI's own die-cut stickers, recorded in [DESIGN.md](DESIGN.md).
-- Fast on phones: about 280 KB for the home page, with [fonts trimmed](src/fonts) to the weights and letters the site uses. An open page checks for changes with one request every few seconds, and stops while it's in the background. The animations move only position and transparency, so phones and LINE's browser play them without redrawing the page.
+- Fast on phones: about 280 KB for the home page, with [fonts trimmed](src/fonts) to the weights and letters the site uses. An open page checks for changes with one request every few seconds, and stops while it's in the background. Apart from names writing themselves in, the animations change only position, size, tilt and transparency, so phones and LINE's browser play them without redrawing the page.
 - Reduced motion is respected.
 - Works from a keyboard: every control shows when it has focus, the tabs move with the arrow keys, and the PIN pad takes number keys, Backspace and Enter. Screen readers hear the digits typed, saves, new messages and what a confirmation will do.
 - Add it to your home screen: it has its own gift icon on the site's maroon and opens full screen.
@@ -116,11 +116,11 @@ npm run dev
 Open http://localhost:3000. No setup is needed: data lives in memory until the server stops.
 
 ```bash
-npm test                                      # draw, encryption, shop-link and address tests
+npm test                                      # draw, encryption, PIN, shop-link, price and address tests
 node scripts/smoke.mjs http://localhost:3000  # full check against a running site
 ```
 
-GitHub Actions runs the tests, a production build and the smoke test on every push and pull request.
+GitHub Actions runs the tests, a production build and the smoke test on every push to `main` and every pull request.
 
 ## Deploy your own
 
@@ -146,4 +146,4 @@ Next.js, React, Tailwind CSS, Redis and Zod.
 
 ## License
 
-[MIT](LICENSE)
+[MIT](LICENSE). The fonts keep their own licences, listed in [src/fonts](src/fonts) and, for the invite images, [assets/og](assets/og).
