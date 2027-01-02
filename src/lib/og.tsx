@@ -1,3 +1,5 @@
+import { readFile } from "node:fs/promises";
+import { join } from "node:path";
 import type { CSSProperties } from "react";
 
 /** The link-preview cards: the image chat apps show when someone sends a link. */
@@ -16,26 +18,21 @@ export const CI = {
   ink2: "#554a42",
 };
 
-/** Google Fonts serves a .ttf to a client with no browser user agent, which is what this renderer needs. */
-async function font(family: string) {
-  const css = await (await fetch(`https://fonts.googleapis.com/css2?family=${family.replace(/ /g, "+")}`)).text();
-  const url = css.match(/src: url\((.+?)\) format/)?.[1];
-  if (!url) throw new Error(`No font file for ${family}`);
-  return (await fetch(url)).arrayBuffer();
-}
+/** Kept with the site (assets/og), so an image never waits for, or fails with, a download from Google Fonts. */
+const font = (file: string) => readFile(join(process.cwd(), "assets/og", file));
 
-let loading: Promise<{ name: string; data: ArrayBuffer; weight: 400 | 600 }[]> | undefined;
+let loading: Promise<{ name: string; data: Buffer; weight: 400 | 600 }[]> | undefined;
 
 /** The page's faces as static files: Satisfy, Instrument Serif, soft Fraunces, and their Thai partners Charm and Noto Serif Thai. */
 export function ogFonts() {
   loading ??= Promise.all([
-    font("Satisfy").then((data) => ({ name: "Satisfy", data, weight: 400 as const })),
-    font("Instrument Serif").then((data) => ({ name: "Instrument Serif", data, weight: 400 as const })),
-    font("Fraunces:opsz,wght,SOFT@14,470,100").then((data) => ({ name: "Fraunces", data, weight: 400 as const })),
+    font("satisfy.ttf").then((data) => ({ name: "Satisfy", data, weight: 400 as const })),
+    font("instrument-serif.ttf").then((data) => ({ name: "Instrument Serif", data, weight: 400 as const })),
+    font("fraunces-470.ttf").then((data) => ({ name: "Fraunces", data, weight: 400 as const })),
     // The heavier cut the site's labels, tickets and tags use.
-    font("Fraunces:opsz,wght,SOFT@14,560,100").then((data) => ({ name: "Fraunces Label", data, weight: 400 as const })),
-    font("Charm").then((data) => ({ name: "Charm", data, weight: 400 as const })),
-    font("Noto Serif Thai:wght@600").then((data) => ({ name: "Noto Serif Thai", data, weight: 600 as const })),
+    font("fraunces-560.ttf").then((data) => ({ name: "Fraunces Label", data, weight: 400 as const })),
+    font("charm.ttf").then((data) => ({ name: "Charm", data, weight: 400 as const })),
+    font("noto-serif-thai-600.ttf").then((data) => ({ name: "Noto Serif Thai", data, weight: 600 as const })),
   ]).catch((e) => {
     loading = undefined;
     throw e;
