@@ -219,7 +219,7 @@ export function Countdown({ date }: { date: string }) {
     const i = setInterval(() => setNow(Date.now()), 1000);
     return () => clearInterval(i);
   }, []);
-  if (now === null) return <div className="h-[92px]" />;
+  if (now === null) return <div className="h-[80.3px]" />;
   const target = new Date(`${date}T00:00:00`).getTime();
   const left = target - now;
   // Over the whole of the party day, then gone once it has passed.
